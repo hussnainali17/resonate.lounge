@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>RESONATE — Lounge & Dining · Model Town, Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://images.pexels.com">
+<link rel="dns-prefetch" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;1,9..40,200&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A96E;
+  --gold-light: #E8D5A3;
+  --gold-dim: #7a6340;
+  --obsidian: #0A0A08;
+  --deep: #111109;
+  --charcoal: #1C1C18;
+  --smoke: #2A2A24;
+  --cream: #F5EDD8;
+  --muted: #8C8878;
+  --text: #D4CCBA;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--obsidian); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+img { display: block; max-width: 100%; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+
+/* CUSTOM CURSOR — desktop only */
+@media (pointer: fine) {
+  body { cursor: none; }
+  a, button { cursor: none; }
+  .cursor { position: fixed; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .3s, height .3s; }
+  .cursor-ring { position: fixed; width: 32px; height: 32px; border: 1px solid var(--gold); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all .15s ease; opacity: .6; }
+  body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 14px; height: 14px; }
+  body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 48px; height: 48px; opacity: .3; }
+}
+
+/* ── NAV ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; padding: 24px 60px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(to bottom, rgba(10,10,8,.97) 0%, transparent 100%); transition: background .5s, padding .3s; }
+nav.scrolled { background: rgba(10,10,8,.97); border-bottom: 1px solid rgba(201,169,110,.15); padding: 16px 60px; }
+.nav-logo { font-family: 'Cinzel', serif; font-size: 22px; letter-spacing: .35em; color: var(--gold); font-weight: 600; flex-shrink: 0; }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--text); transition: color .3s; font-weight: 400; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--obsidian); background: var(--gold); border: none; padding: 12px 24px; font-weight: 400; transition: background .3s, transform .2s; flex-shrink: 0; }
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+.nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 6px; z-index: 600; }
+.nav-burger span { display: block; width: 26px; height: 2px; background: var(--gold); border-radius: 2px; transition: all .35s cubic-bezier(.77,0,.175,1); }
+.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile Drawer */
+.drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 540; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.drawer-overlay.open { opacity: 1; pointer-events: all; }
+.nav-drawer { position: fixed; top: 0; right: -100%; width: min(320px,85vw); height: 100dvh; background: var(--charcoal); border-left: 1px solid rgba(201,169,110,.15); z-index: 550; transition: right .4s cubic-bezier(.77,0,.175,1); display: flex; flex-direction: column; padding: 90px 40px 40px; }
+.nav-drawer.open { right: 0; }
+.nav-drawer ul { list-style: none; margin-bottom: 40px; }
+.nav-drawer ul li { border-bottom: 1px solid rgba(201,169,110,.08); }
+.nav-drawer ul a { display: block; padding: 18px 0; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--text); transition: color .3s; }
+.nav-drawer ul a:hover { color: var(--gold); }
+.nav-drawer .drawer-cta { display: block; text-align: center; margin-top: 8px; padding: 16px 28px; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--obsidian); background: var(--gold); border: none; font-weight: 400; width: 100%; }
+
+/* ── HERO ── */
+.hero { position: relative; height: auto; min-height: auto; display: flex; flex-direction: column; overflow: hidden; background: var(--obsidian); margin-top: 80px; }
+
+/* Hero Slider */
+.hero-slider-wrapper { position: relative; width: 100%; height: 600px; overflow: hidden; background: var(--deep); }
+.hero-slider { position: relative; width: 100%; height: 100%; }
+.hero-slider-track { display: flex; transition: transform .7s cubic-bezier(.77,0,.175,1); width: 100%; height: 100%; }
+.hero-slider-slide { flex-shrink: 0; width: 100%; height: 100%; position: relative; }
+.hero-slider-img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(1); }
+.hero-slider-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,10,8,.3) 0%, rgba(10,10,8,.05) 50%, transparent 100%); }
+
+/* Hero Slider Controls */
+.hero-slider-button { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; width: 50px; height: 50px; border: 2px solid var(--gold); background: rgba(10,10,8,.7); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .3s; font-size: 24px; backdrop-filter: blur(4px); }
+.hero-slider-button:hover { background: rgba(201,169,110,.2); transform: translateY(-50%) scale(1.1); border-color: var(--gold-light); color: var(--gold-light); }
+.hero-slider-button.prev { left: 30px; }
+.hero-slider-button.next { right: 30px; }
+
+.hero-slider-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 10; }
+.hero-slider-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(201,169,110,.3); border: 1px solid rgba(201,169,110,.5); cursor: pointer; transition: all .3s; }
+.hero-slider-dot.active { background: var(--gold); border-color: var(--gold); width: 28px; border-radius: 6px; }
+
+/* Product Cards Section */
+.hero-products { padding: 80px 60px; background: var(--obsidian); }
+.hero-products-header { text-align: center; margin-bottom: 60px; }
+.hero-products-header h2 { font-family: 'Cinzel', serif; font-size: clamp(34px, 5vw, 56px); font-weight: 700; color: var(--cream); letter-spacing: .1em; margin-bottom: 12px; }
+.hero-products-header p { font-size: 14px; color: var(--muted); font-style: italic; }
+
+/* Product Grid */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto; }
+
+/* Product Card */
+.product-card { background: var(--charcoal); border: 1px solid rgba(201,169,110,.15); overflow: hidden; transition: all .4s cubic-bezier(.77,0,.175,1); position: relative; display: flex; flex-direction: column; }
+.product-card:hover { border-color: rgba(201,169,110,.4); transform: translateY(-8px); box-shadow: 0 20px 60px rgba(201,169,110,.1); }
+.product-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: scaleX(0); transition: transform .4s; z-index: 10; }
+.product-card:hover::before { transform: scaleX(1); }
+
+.product-image { position: relative; width: 100%; padding-top: 100%; overflow: hidden; background: var(--smoke); }
+.product-image img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(1.05) contrast(1.1); transition: transform .6s ease; image-rendering: crisp-edges; }
+.product-card:hover .product-image img { transform: scale(1.08); }
+
+.product-image-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, transparent 0%, rgba(10,10,8,.6) 100%); }
+
+.product-badge { position: absolute; top: 12px; right: 12px; background: var(--gold); color: var(--obsidian); padding: 6px 12px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+
+.product-content { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex-grow: 1; }
+
+.product-category { font-size: 9px; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); }
+
+.product-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--cream); line-height: 1.3; }
+
+.product-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+.product-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+
+.product-price { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--gold); }
+
+.product-add-btn { background: var(--gold); color: var(--obsidian); border: none; padding: 12px 18px; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: all .3s; flex-grow: 1; }
+.product-add-btn:hover { background: var(--gold-light); transform: scale(1.05); }
+.product-add-btn active { background: var(--gold-dim); }
+
+.hero-scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; animation: fadeUp 1s 1.9s forwards; }
+.hero-scroll span { font-size: 9px; letter-spacing: .4em; text-transform: uppercase; color: var(--gold-dim); }
+.scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollLine 2s ease-in-out infinite; }
+@keyframes scrollLine { 0% { opacity: 0; transform: scaleY(0); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── INTRO STRIP ── */
+.intro-strip { background: var(--charcoal); border-top: 1px solid rgba(201,169,110,.15); border-bottom: 1px solid rgba(201,169,110,.15); padding: 18px 0; overflow: hidden; }
+.strip-track { display: flex; gap: 60px; animation: stripScroll 28s linear infinite; white-space: nowrap; }
+.strip-item { display: flex; align-items: center; gap: 18px; font-size: 10px; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); font-weight: 400; flex-shrink: 0; }
+.strip-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold-dim); flex-shrink: 0; }
+@keyframes stripScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── SECTION COMMONS ── */
+.section-label { font-size: 9px; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: block; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 5vw, 68px); font-weight: 300; line-height: 1.1; color: var(--cream); letter-spacing: .02em; }
+.section-title em { font-style: italic; color: var(--gold); }
+.gold-line { width: 40px; height: 1px; background: var(--gold); margin: 28px 0; }
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── ABOUT ── */
+.about-wrap { background: var(--deep); }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1300px; margin: 0 auto; padding: 120px 60px; }
+.about-visual { position: relative; }
+.about-frame { width: 100%; aspect-ratio: 3/4; background: var(--charcoal); border: 1px solid rgba(201,169,110,.2); position: relative; overflow: hidden; }
+.about-frame img { width: 100%; height: 100%; object-fit: cover; opacity: .8; }
+.about-frame-inner { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 24px; background: linear-gradient(to top, rgba(10,10,8,.7) 0%, transparent 50%); }
+.about-frame-caption { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--cream); padding: 12px 16px; border-left: 2px solid var(--gold); background: rgba(10,10,8,.6); line-height: 1.6; }
+.about-badge { position: absolute; bottom: -18px; right: -18px; width: 108px; height: 108px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px; }
+.about-badge-num { font-family: 'Cinzel', serif; font-size: 22px; font-weight: 700; color: var(--obsidian); line-height: 1; }
+.about-badge-text { font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--obsidian); opacity: .7; }
+.about-text p { font-size: 15px; line-height: 1.85; color: var(--muted); margin-bottom: 16px; font-weight: 300; }
+.about-text p strong { color: var(--text); font-weight: 400; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(201,169,110,.1); margin-top: 40px; border: 1px solid rgba(201,169,110,.1); }
+.stat { background: var(--deep); padding: 22px; text-align: center; }
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+/* ── EXPERIENCE ── */
+.experience-wrap { background: var(--obsidian); }
+.experience { max-width: 1300px; margin: 0 auto; padding: 120px 60px; }
+.experience-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; }
+.experience-subtext { font-size: 14px; color: var(--muted); max-width: 250px; line-height: 1.7; font-weight: 300; }
+.experience-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(201,169,110,.08); }
+.exp-card { background: var(--charcoal); padding: 48px 36px; position: relative; overflow: hidden; transition: background .4s; }
+.exp-card:hover { background: var(--smoke); }
+.exp-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: scaleX(0); transition: transform .4s; }
+.exp-card:hover::before { transform: scaleX(1); }
+.exp-num { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 300; color: rgba(201,169,110,.07); line-height: 1; position: absolute; top: 16px; right: 24px; }
+.exp-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+.exp-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: var(--cream); margin-bottom: 12px; }
+.exp-desc { font-size: 14px; line-height: 1.8; color: var(--muted); font-weight: 300; }
+
+/* ── MENU ── */
+.menu-section { background: var(--deep); padding: 120px 60px; }
+.menu-inner { max-width: 1300px; margin: 0 auto; }
+.menu-header { text-align: center; margin-bottom: 56px; }
+.menu-header .gold-line { margin: 24px auto; }
+.menu-tabs-wrap { display: flex; justify-content: center; margin-bottom: 52px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0 2px; }
+.menu-tabs-wrap::-webkit-scrollbar { display: none; }
+.menu-tabs { display: inline-flex; border: 1px solid rgba(201,169,110,.2); flex-shrink: 0; }
+.menu-tab { padding: 13px 24px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); background: transparent; border: none; border-right: 1px solid rgba(201,169,110,.2); transition: all .3s; white-space: nowrap; min-height: 44px; }
+.menu-tab:last-child { border-right: none; }
+.menu-tab.active, .menu-tab:hover { color: var(--obsidian); background: var(--gold); }
+.menu-panel { display: none; }
+.menu-panel.active { display: block; }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.menu-item { padding: 24px 0; border-bottom: 1px solid rgba(201,169,110,.08); display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; transition: padding-left .3s; }
+.menu-item:hover { padding-left: 10px; }
+.menu-item:nth-child(odd) { padding-right: 44px; border-right: 1px solid rgba(201,169,110,.08); }
+.menu-item:nth-child(even) { padding-left: 44px; }
+.menu-item-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--cream); margin-bottom: 4px; }
+.menu-item-desc { font-size: 12px; color: var(--muted); font-weight: 300; line-height: 1.5; }
+.menu-item-price { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--gold); white-space: nowrap; font-weight: 300; flex-shrink: 0; }
+
+/* ── GALLERY ── */
+.gallery-section { background: var(--obsidian); padding: 120px 0; }
+.gallery-header { padding: 0 60px; margin-bottom: 48px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: 260px 200px; gap: 4px; padding: 0 60px; }
+.gallery-item { position: relative; overflow: hidden; background: var(--charcoal); }
+.gallery-item:nth-child(1) { grid-column: 1/3; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; opacity: .78; transition: transform .7s ease, opacity .4s; }
+.gallery-item:hover img { transform: scale(1.05); opacity: 1; }
+.gallery-item-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,8,.7) 0%, transparent 50%); opacity: 0; transition: opacity .4s; display: flex; align-items: flex-end; padding: 16px; }
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+.gallery-label { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); }
+
+/* ── REVIEWS ── */
+.reviews { background: var(--charcoal); padding: 120px 60px; }
+.reviews-inner { max-width: 1300px; margin: 0 auto; }
+.reviews-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; }
+.reviews-rating { text-align: right; }
+.rating-big { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 300; color: var(--gold); line-height: 1; }
+.rating-stars { color: var(--gold); font-size: 14px; letter-spacing: 3px; margin: 6px 0; }
+.rating-count { font-size: 11px; color: var(--muted); letter-spacing: .15em; text-transform: uppercase; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; background: rgba(201,169,110,.06); }
+.review-card { background: var(--deep); padding: 36px 30px; transition: background .3s; }
+.review-card:hover { background: var(--smoke); }
+.review-quote { font-family: 'Cormorant Garamond', serif; font-size: 48px; color: var(--gold); opacity: .3; line-height: .5; margin-bottom: 18px; }
+.review-text { font-size: 14px; line-height: 1.85; color: var(--text); font-style: italic; font-family: 'Cormorant Garamond', serif; font-weight: 300; margin-bottom: 22px; }
+.review-stars { font-size: 10px; color: var(--gold); letter-spacing: 2px; margin-bottom: 4px; }
+.reviewer { display: flex; align-items: center; gap: 12px; }
+.reviewer-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--smoke); border: 1px solid rgba(201,169,110,.2); display: flex; align-items: center; justify-content: center; font-size: 13px; font-family: 'Cinzel', serif; color: var(--gold); font-weight: 600; flex-shrink: 0; }
+.reviewer-name { font-size: 13px; color: var(--cream); font-weight: 400; }
+.reviewer-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── LOCATION ── */
+.location-section { background: var(--obsidian); padding: 120px 60px; }
+.location-inner { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.info-item { display: flex; gap: 18px; padding: 22px 0; border-bottom: 1px solid rgba(201,169,110,.08); align-items: flex-start; }
+.info-icon { font-size: 17px; margin-top: 2px; flex-shrink: 0; }
+.info-label { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+.info-value { font-size: 14px; color: var(--text); font-weight: 300; line-height: 1.6; }
+.info-value a { color: var(--text); transition: color .3s; }
+.info-value a:hover { color: var(--gold); }
+.location-map-wrap { border: 1px solid rgba(201,169,110,.2); overflow: hidden; height: 420px; position: sticky; top: 100px; }
+.location-map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map-directions { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid rgba(201,169,110,.3); padding-bottom: 2px; transition: color .3s; }
+.map-directions:hover { color: var(--gold-light); }
+
+/* ── RESERVATION ── */
+.reservation { background: var(--charcoal); padding: 120px 60px; position: relative; overflow: hidden; }
+.reservation::before { content: 'RESONATE'; position: absolute; font-family: 'Cinzel', serif; font-size: clamp(50px, 14vw, 200px); font-weight: 700; letter-spacing: .1em; color: rgba(201,169,110,.03); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; }
+.reservation-inner { max-width: 680px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+.reservation-form { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: 1/-1; }
+.form-label { font-size: 9px; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); text-align: left; }
+.form-input { background: var(--deep); border: 1px solid rgba(201,169,110,.2); color: var(--text); padding: 15px 18px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 300; outline: none; transition: border-color .3s; -webkit-appearance: none; border-radius: 0; width: 100%; }
+.form-input:focus { border-color: var(--gold); }
+.form-input::placeholder { color: var(--muted); font-size: 14px; }
+.form-submit { grid-column: 1/-1; background: var(--gold); color: var(--obsidian); border: none; padding: 18px 40px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: .35em; font-weight: 600; transition: background .3s, transform .2s; margin-top: 10px; width: 100%; min-height: 54px; }
+.form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+footer { background: var(--obsidian); border-top: 1px solid rgba(201,169,110,.12); padding: 70px 60px 36px; }
+.footer-inner { max-width: 1300px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 52px; border-bottom: 1px solid rgba(201,169,110,.08); }
+.footer-logo { font-family: 'Cinzel', serif; font-size: 24px; font-weight: 700; letter-spacing: .3em; color: var(--gold); display: block; margin-bottom: 14px; }
+.footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 230px; }
+.footer-col-title { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: block; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a { font-size: 13px; color: var(--muted); transition: color .3s; font-weight: 300; }
+.footer-links a:hover { color: var(--cream); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+.footer-social { display: flex; gap: 10px; flex-wrap: wrap; }
+.social-link { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid rgba(201,169,110,.2); color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; transition: all .3s; }
+.social-link svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+.social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,.05); }
+.footer-social-section { margin-top: 24px; }
+.footer-social-title { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
+.footer-social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 20px 30px; }
+  nav.scrolled { padding: 14px 30px; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-burger { display: flex; }
+  .hero { margin-top: 70px; }
+  .hero-slider-wrapper { height: 450px; }
+  .hero-products { padding: 60px 30px; }
+  .product-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .hero-slider-button { width: 40px; height: 40px; font-size: 18px; }
+  .hero-slider-button.prev { left: 15px; }
+  .hero-slider-button.next { right: 15px; }
+  .about { grid-template-columns: 1fr; gap: 50px; padding: 80px 30px; }
+  .about-badge { right: 10px; }
+  .experience { padding: 80px 30px; }
+  .experience-header { flex-direction: column; gap: 16px; }
+  .experience-cards { grid-template-columns: 1fr; }
+  .menu-section { padding: 80px 30px; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-item:nth-child(odd) { padding-right: 0; border-right: none; }
+  .menu-item:nth-child(even) { padding-left: 0; }
+  .gallery-section { padding: 80px 0; }
+  .gallery-header { padding: 0 30px; }
+  .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; padding: 0 30px; }
+  .gallery-item { height: 200px; }
+  .gallery-item:nth-child(1) { grid-column: auto; }
+  .reviews { padding: 80px 30px; }
+  .reviews-header { flex-direction: column; gap: 16px; }
+  .reviews-rating { text-align: left; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .location-section { padding: 80px 30px; }
+  .location-inner { grid-template-columns: 1fr; gap: 48px; }
+  .location-map-wrap { position: static; height: 340px; }
+  .reservation { padding: 80px 30px; }
+  .reservation-form { grid-template-columns: 1fr; }
+  footer { padding: 56px 30px 28px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 16px 20px; }
+  nav.scrolled { padding: 12px 20px; }
+  .nav-logo { font-size: 18px; letter-spacing: .22em; }
+  .hero { margin-top: 60px; }
+  .hero-slider-wrapper { height: 350px; }
+  .hero-slider-button { width: 35px; height: 35px; font-size: 18px; }
+  .hero-slider-button.prev { left: 8px; }
+  .hero-slider-button.next { right: 8px; }
+  .hero-products { padding: 50px 20px; }
+  .hero-products-header h2 { font-size: clamp(24px, 6vw, 32px); }
+  .product-grid { grid-template-columns: 1fr; gap: 20px; }
+  .product-card { border-radius: 4px; }
+  .product-name { font-size: 18px; }
+  .product-price { font-size: 22px; }
+  .gallery-header { padding: 0 20px; }
+  .gallery-grid { grid-template-columns: 1fr; padding: 0 20px; }
+  .gallery-item { height: 220px; }
+  .about { padding: 64px 20px; }
+  .about-badge { width: 90px; height: 90px; bottom: -12px; right: 4px; }
+  .about-badge-num { font-size: 19px; }
+  .experience { padding: 64px 20px; }
+  .menu-section { padding: 64px 20px; }
+  .reviews { padding: 64px 20px; }
+  .location-section { padding: 64px 20px; }
+  .location-map-wrap { height: 280px; }
+  .reservation { padding: 64px 20px; }
+  footer { padding: 44px 20px 24px; }
+  .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .hero-scroll { display: none; }
+  .hero-meta-sep { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- DRAWER OVERLAY -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- MOBILE DRAWER -->
+<div class="nav-drawer" id="navDrawer">
+  <ul>
+    <li><a href="#about" class="dlink">Our Story</a></li>
+    <li><a href="#menu" class="dlink">Menu</a></li>
+    <li><a href="#gallery" class="dlink">Gallery</a></li>
+    <li><a href="#reviews" class="dlink">Reviews</a></li>
+    <li><a href="#visit" class="dlink">Visit Us</a></li>
+  </ul>
+  <button class="drawer-cta dlink" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">RESONATE</a>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+  <button class="nav-burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="home">
+  <div class="hero-slider-wrapper">
+    <div class="hero-slider">
+      <div class="hero-slider-track" id="heroSliderTrack">
+        <div class="hero-slider-slide">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600&h=800&q=95&fit=crop" alt="Delicious Burgers" class="hero-slider-img" loading="eager">
+          <div class="hero-slider-overlay"></div>
+        </div>
+        <div class="hero-slider-slide">
+          <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=1600&h=800&q=95&fit=crop" alt="Premium Shakes" class="hero-slider-img" loading="lazy">
+          <div class="hero-slider-overlay"></div>
+        </div>
+        <div class="hero-slider-slide">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1600&h=800&q=95&fit=crop" alt="Specialty Coffees" class="hero-slider-img" loading="lazy">
+          <div class="hero-slider-overlay"></div>
+        </div>
+        <div class="hero-slider-slide">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1600&h=800&q=95&fit=crop" alt="Signature Beverages" class="hero-slider-img" loading="lazy">
+          <div class="hero-slider-overlay"></div>
+        </div>
+      </div>
+      <button class="hero-slider-button prev" id="sliderPrev">❮</button>
+      <button class="hero-slider-button next" id="sliderNext">❯</button>
+      <div class="hero-slider-dots" id="sliderDots">
+        <button class="hero-slider-dot active" data-slide="0"></button>
+        <button class="hero-slider-dot" data-slide="1"></button>
+        <button class="hero-slider-dot" data-slide="2"></button>
+        <button class="hero-slider-dot" data-slide="3"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT CARDS SECTION -->
+  <div class="hero-products">
+    <div class="hero-products-header">
+      <h2>Featured Items</h2>
+      <p>Premium selections from our carefully curated menu</p>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <!-- Products will be generated by JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="intro-strip">
+  <div class="strip-track">
+    <div class="strip-item"><span class="strip-dot"></span>Fine Dining</div>
+    <div class="strip-item"><span class="strip-dot"></span>Specialty Coffee</div>
+    <div class="strip-item"><span class="strip-dot"></span>Dairy Drinks</div>
+    <div class="strip-item"><span class="strip-dot"></span>Live Ambiance</div>
+    <div class="strip-item"><span class="strip-dot"></span>Bank Square, Model Town</div>
+    <div class="strip-item"><span class="strip-dot"></span>Open till 2 AM</div>
+    <div class="strip-item"><span class="strip-dot"></span>Rs 500–1,000 per person</div>
+    <div class="strip-item"><span class="strip-dot"></span>4.8 ★ Google</div>
+    <div class="strip-item"><span class="strip-dot"></span>Fine Dining</div>
+    <div class="strip-item"><span class="strip-dot"></span>Specialty Coffee</div>
+    <div class="strip-item"><span class="strip-dot"></span>Dairy Drinks</div>
+    <div class="strip-item"><span class="strip-dot"></span>Live Ambiance</div>
+    <div class="strip-item"><span class="strip-dot"></span>Bank Square, Model Town</div>
+    <div class="strip-item"><span class="strip-dot"></span>Open till 2 AM</div>
+    <div class="strip-item"><span class="strip-dot"></span>Rs 500–1,000 per person</div>
+    <div class="strip-item"><span class="strip-dot"></span>4.8 ★ Google</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-wrap">
+  <div class="about reveal" id="about">
+    <div class="about-visual">
+      <div class="about-frame">
+        <img src="https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=700&q=80" alt="Resonate Lounge interior" loading="lazy">
+        <div class="about-frame-inner">
+          <div class="about-frame-caption">Where thoughtful design meets the art of cuisine</div>
+        </div>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-num">4.8</div>
+        <div class="about-badge-text">Google Stars</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">A hidden gem in<br><em>the heart of Lahore</em></h2>
+      <div class="gold-line"></div>
+      <p>Tucked inside <strong>Bank Square Market, Model Town</strong>, Resonate is more than a restaurant — it's a sensory world. Every corner has been thoughtfully designed to create a space that speaks to the soul before the food even arrives.</p>
+      <p>We believe dining is a ritual. From our <strong>legendary dairy drinks</strong> to our finely crafted Finger Fish and Picata, each dish is a composed experience — built with care, served with pride.</p>
+      <p>Whether you're here to unwind late into the night or share a meal with people who matter, <strong>Resonate is where the evening begins.</strong></p>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num">4.8</div><div class="stat-label">Google Rating</div></div>
+        <div class="stat"><div class="stat-num">2AM</div><div class="stat-label">Closing Time</div></div>
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Guests</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Good Vibes</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="experience-wrap">
+  <section class="experience reveal" id="experience">
+    <div class="experience-header">
+      <div>
+        <span class="section-label">The Resonate Experience</span>
+        <h2 class="section-title">Three pillars of<br><em>extraordinary</em></h2>
+      </div>
+      <p class="experience-subtext">Every visit is designed to be more than a meal — a moment worth remembering.</p>
+    </div>
+    <div class="experience-cards">
+      <div class="exp-card"><div class="exp-num">01</div><span class="exp-icon">🍽</span><div class="exp-title">Curated Cuisine</div><p class="exp-desc">From perfectly seared Finger Fish to rich, creamy Picata — our kitchen crafts each plate with precision. Flavors that stay with you long after the meal ends.</p></div>
+      <div class="exp-card"><div class="exp-num">02</div><span class="exp-icon">☕</span><div class="exp-title">Signature Drinks</div><p class="exp-desc">Our dairy drinks are legendary — guests return for them alone. Paired with specialty coffees and handcrafted beverages that set the rhythm for your evening.</p></div>
+      <div class="exp-card"><div class="exp-num">03</div><span class="exp-icon">✦</span><div class="exp-title">Aesthetic Ambiance</div><p class="exp-desc">A feast for the eyes from the very first step inside. Soothing yet catchy — a space that is both alive and intimate. The kind of place you keep to yourself.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- MENU -->
+<div class="menu-section reveal" id="menu">
+  <div class="menu-inner">
+    <div class="menu-header">
+      <span class="section-label">Culinary Selection</span>
+      <h2 class="section-title">Our <em>Signature</em> Menu</h2>
+      <div class="gold-line"></div>
+      <p style="font-size:15px;color:var(--muted);font-weight:300;max-width:460px;margin:0 auto;line-height:1.8;">A carefully composed selection of dishes and drinks — built to satisfy, designed to impress.</p>
+    </div>
+    <div class="menu-tabs-wrap">
+      <div class="menu-tabs" id="menuTabs">
+        <button class="menu-tab active" data-tab="food">Food</button>
+        <button class="menu-tab" data-tab="burgers">Burgers</button>
+        <button class="menu-tab" data-tab="sandwiches">Sandwiches</button>
+        <button class="menu-tab" data-tab="drinks">Shakes</button>
+        <button class="menu-tab" data-tab="coffee">Coffee</button>
+      </div>
+    </div>
+
+    <div class="menu-panel active" id="tab-food">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Finger Fish</div><div class="menu-item-desc">Golden-fried, seasoned to perfection · House dip</div></div><div class="menu-item-price">Rs 650</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chicken Picata</div><div class="menu-item-desc">Pan-seared breast · Lemon caper butter · Herbs</div></div><div class="menu-item-price">Rs 850</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Crispy Prawn Basket</div><div class="menu-item-desc">Spiced batter · Sriracha mayo · Pickled slaw</div></div><div class="menu-item-price">Rs 950</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Truffle Mushroom Toast</div><div class="menu-item-desc">Wild mushroom · Truffle oil · Sourdough</div></div><div class="menu-item-price">Rs 580</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Pasta al Forno</div><div class="menu-item-desc">Baked penne · Béchamel · Minced chicken</div></div><div class="menu-item-price">Rs 800</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mezze Platter</div><div class="menu-item-desc">Hummus · Baba ghanouj · Pita · Olive tapenade</div></div><div class="menu-item-price">Rs 900</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chicken Wings</div><div class="menu-item-desc">Buffalo glaze · Blue cheese dip · Celery sticks</div></div><div class="menu-item-price">Rs 750</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Dessert of the Night</div><div class="menu-item-desc">Chef's seasonal creation · Ask your server</div></div><div class="menu-item-price">Rs 450</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-burgers">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Signature Smash Burger</div><div class="menu-item-desc">Double smash patty · Special sauce · Pickles · Brioche bun</div></div><div class="menu-item-price">Rs 850</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Crispy Chicken Burger</div><div class="menu-item-desc">Fried chicken breast · Slaw · Sriracha mayo</div></div><div class="menu-item-price">Rs 750</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">BBQ Bacon Burger</div><div class="menu-item-desc">Beef patty · Smoky BBQ · Onion rings · Cheddar</div></div><div class="menu-item-price">Rs 950</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mushroom Swiss Burger</div><div class="menu-item-desc">Sautéed mushroom · Swiss cheese · Garlic aioli</div></div><div class="menu-item-price">Rs 800</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Zinger Burger</div><div class="menu-item-desc">Spicy fried chicken · Jalapeños · Ranch</div></div><div class="menu-item-price">Rs 700</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Classic Beef Burger</div><div class="menu-item-desc">Beef patty · Lettuce · Tomato · Classic dressing</div></div><div class="menu-item-price">Rs 650</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-sandwiches">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Grilled Club Sandwich</div><div class="menu-item-desc">Chicken · Egg · Greens · Smoked cheddar · Sourdough</div></div><div class="menu-item-price">Rs 700</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Crispy Chicken Sub</div><div class="menu-item-desc">Fried fillet · Pickled jalapeño · Chipotle mayo</div></div><div class="menu-item-price">Rs 750</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Philly Cheese Steak</div><div class="menu-item-desc">Shaved beef · Peppers · Caramelized onion · Provolone</div></div><div class="menu-item-price">Rs 950</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Caprese Panini</div><div class="menu-item-desc">Fresh mozzarella · Tomato · Basil · Pesto</div></div><div class="menu-item-price">Rs 600</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Tuna Melt</div><div class="menu-item-desc">Spiced tuna · Cheddar · Capers · Toasted bread</div></div><div class="menu-item-price">Rs 650</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">BLT Croissant</div><div class="menu-item-desc">Crispy bacon · Lettuce · Tomato · Dijon aioli</div></div><div class="menu-item-price">Rs 580</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-drinks">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Classic Dairy Shake</div><div class="menu-item-desc">Signature blend · Fresh milk · Creamy &amp; matchless</div></div><div class="menu-item-price">Rs 350</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Strawberry Shake</div><div class="menu-item-desc">Fresh strawberries · Vanilla · Whole milk</div></div><div class="menu-item-price">Rs 380</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Oreo Shake</div><div class="menu-item-desc">Crushed Oreo · Cream · Vanilla ice cream</div></div><div class="menu-item-price">Rs 420</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mango Lassi</div><div class="menu-item-desc">Alphonso mango · Yogurt · Cardamom</div></div><div class="menu-item-price">Rs 320</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Lemonade Cooler</div><div class="menu-item-desc">Fresh lemon · Mint · Sparkling water · Sea salt</div></div><div class="menu-item-price">Rs 280</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Nutella Banana Shake</div><div class="menu-item-desc">Nutella swirl · Banana · Hazelnut cream</div></div><div class="menu-item-price">Rs 450</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tab-coffee">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Espresso</div><div class="menu-item-desc">Single origin · Double shot · Pure &amp; bold</div></div><div class="menu-item-price">Rs 220</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Flat White</div><div class="menu-item-desc">Ristretto base · Micro-foam · Silky &amp; smooth</div></div><div class="menu-item-price">Rs 280</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Caramel Latte</div><div class="menu-item-desc">Espresso · Steamed milk · House caramel drizzle</div></div><div class="menu-item-price">Rs 320</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Hazelnut Cappuccino</div><div class="menu-item-desc">Double shot · Airy foam · Hazelnut syrup</div></div><div class="menu-item-price">Rs 300</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Cold Brew</div><div class="menu-item-desc">12-hour steeped · Served over ice · Concentrated</div></div><div class="menu-item-price">Rs 350</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Dalgona Whipped Coffee</div><div class="menu-item-desc">Whipped espresso · Chilled milk · Cinnamon</div></div><div class="menu-item-price">Rs 360</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-section reveal" id="gallery">
+  <div class="gallery-header">
+    <span class="section-label">The Space</span>
+    <h2 class="section-title">An atmosphere that<br><em>speaks first</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=900&q=80" alt="Resonate interior" loading="lazy"><div class="gallery-item-overlay"><span class="gallery-label">Interior Lounge</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="Bar area" loading="lazy"><div class="gallery-item-overlay"><span class="gallery-label">Bar Area</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=80" alt="Signature drinks" loading="lazy"><div class="gallery-item-overlay"><span class="gallery-label">Signature Drinks</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80" alt="Food" loading="lazy"><div class="gallery-item-overlay"><span class="gallery-label">Curated Dining</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" alt="Food platter" loading="lazy"><div class="gallery-item-overlay"><span class="gallery-label">Artisan Food</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Coffee" loading="lazy"><div class="gallery-item-overlay"><span class="gallery-label">Night Vibe</span></div></div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews reveal" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <div>
+        <span class="section-label">Guest Voices</span>
+        <h2 class="section-title">What our guests<br><em>remember</em></h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="reviews-rating">
+        <div class="rating-big">4.8</div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-count">Based on Google Reviews</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="review-quote">"</div><p class="review-text">If you're looking for a place that offers great food and a feast for the eyes, this cafe is a hidden gem. From the moment you step inside, the aesthetic charm hits you — every corner thoughtfully designed.</p><div class="review-stars">★★★★★</div><div class="reviewer"><div class="reviewer-avatar">S</div><div><div class="reviewer-name">Shahzad Iqbal</div><div class="reviewer-meta">Local Guide · 92 reviews</div></div></div></div>
+      <div class="review-card"><div class="review-quote">"</div><p class="review-text">A very fine place for dine in and take away. The quality of food is top notch and the ambiance of the place is soothing and catchy at the same time. Exactly what Lahore needed.</p><div class="review-stars">★★★★★</div><div class="reviewer"><div class="reviewer-avatar">M</div><div><div class="reviewer-name">Muhammad Nasir Khan</div><div class="reviewer-meta">Verified Diner</div></div></div></div>
+      <div class="review-card"><div class="review-quote">"</div><p class="review-text">Dairy drink is matchless. Ordered Finger Fish and Picata — both were well cooked and tasty. The price-to-experience ratio here is genuinely impressive. Will be back many times.</p><div class="review-stars">★★★★★</div><div class="reviewer"><div class="reviewer-avatar">F</div><div><div class="reviewer-name">Faisal Manzoor</div><div class="reviewer-meta">Local Guide</div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOCATION -->
+<div class="location-section reveal" id="visit">
+  <div class="location-inner">
+    <div>
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title">Come find your<br><em>frequency</em></h2>
+      <div class="gold-line"></div>
+      <div class="info-item"><div class="info-icon">📍</div><div><div class="info-label">Address</div><div class="info-value">37, Bank Square Market<br>Model Town, Lahore 54700, Pakistan</div></div></div>
+      <div class="info-item"><div class="info-icon">📞</div><div><div class="info-label">Phone</div><div class="info-value"><a href="tel:+923111147477">+92 311 114 7477</a></div></div></div>
+      <div class="info-item"><div class="info-icon">🕐</div><div><div class="info-label">Hours</div><div class="info-value">Open Daily · Closes 2:00 AM<br><span style="color:var(--gold);font-size:12px;">Busiest on Friday evenings</span></div></div></div>
+      <div class="info-item"><div class="info-icon">💳</div><div><div class="info-label">Price Range</div><div class="info-value">Rs 500 – Rs 1,000 per person</div></div></div>
+      <div class="info-item"><div class="info-icon">✦</div><div><div class="info-label">Services</div><div class="info-value">Dine In · Takeout · Delivery</div></div></div>
+      <a href="https://maps.google.com/?q=Resonate+Lounge,37+Bank+Square+Market,Model+Town,Lahore" target="_blank" rel="noopener" class="map-directions">↗ Open in Google Maps</a>
+    </div>
+    <div>
+      <div class="location-map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.994476!2d74.32856!3d31.480947!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919048f0e679f15%3A0x3a18000fb7c78a5!2sResonate%20Lounge!5e0!3m2!1sen!2spk!4v1700000000000!5m2!1sen!2spk"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Resonate Lounge on Google Maps">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESERVATION -->
+<div class="reservation reveal" id="reserve">
+  <div class="reservation-inner">
+    <span class="section-label">Reservations</span>
+    <h2 class="section-title">Reserve your<br><em>evening</em></h2>
+    <div class="gold-line" style="margin:24px auto;"></div>
+    <p style="font-size:15px;color:var(--muted);line-height:1.8;font-weight:300;">Secure your table at Resonate and let us prepare an evening worth lingering over.</p>
+    <div class="reservation-form">
+      <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input" placeholder="Full name" autocomplete="name"></div>
+      <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" class="form-input" placeholder="+92 ---" autocomplete="tel"></div>
+      <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input"></div>
+      <div class="form-group"><label class="form-label">Guests</label><input type="number" class="form-input" placeholder="2" min="1" max="20"></div>
+      <div class="form-group full"><label class="form-label">Special Requests</label><input type="text" class="form-input" placeholder="Dietary needs, occasion, or preferences..."></div>
+      <button class="form-submit" onclick="handleReserve(this)">Confirm Reservation</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <span class="footer-logo">RESONATE</span>
+        <p class="footer-tagline">Where ambiance meets artistry, and every meal becomes a memory worth holding.</p>
+        <div class="footer-social-section">
+          <span class="footer-social-title">Follow Us</span>
+          <div class="footer-social-links">
+            <a href="https://www.instagram.com/resonatelounge" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              Instagram
+            </a>
+            <a href="https://www.facebook.com/resonatelounge" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+            <a href="https://www.tiktok.com/@resonatelounge" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">
+              <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+              TikTok
+            </a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="footer-col-title">Explore</span>
+        <ul class="footer-links">
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="footer-col-title">Services</span>
+        <ul class="footer-links">
+          <li><a href="#">Dine In</a></li>
+          <li><a href="#">Takeout</a></li>
+          <li><a href="#">Delivery</a></li>
+          <li><a href="#reserve">Reservations</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="footer-col-title">Contact</span>
+        <ul class="footer-links">
+          <li><a href="tel:+923111147477">+92 311 114 7477</a></li>
+          <li><a href="#">Bank Square Market</a></li>
+          <li><a href="#">Model Town, Lahore</a></li>
+          <li><a href="#">Open till 2 AM daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Resonate Lounge · All Rights Reserved · Model Town, Lahore</p>
+      <p style="font-size:11px;color:var(--muted);">37, Bank Square Market, Lahore 54700</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  /* ── CURSOR ── */
+  var cursor = document.getElementById('cursor');
+  var cursorRing = document.getElementById('cursor-ring');
+  if (cursor && window.matchMedia('(pointer:fine)').matches) {
+    var mx=0, my=0, rx=0, ry=0;
+    document.addEventListener('mousemove', function(e) {
+      mx=e.clientX; my=e.clientY;
+      cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+    });
+    (function animRing() {
+      rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+      cursorRing.style.left=rx+'px'; cursorRing.style.top=ry+'px';
+      requestAnimationFrame(animRing);
+    })();
+  }
+
+  /* ── NAV SCROLL ── */
+  var nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', function() {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, {passive: true});
+
+  /* ── BURGER / DRAWER ── */
+  var burger = document.getElementById('burgerBtn');
+  var drawer = document.getElementById('navDrawer');
+  var overlay = document.getElementById('drawerOverlay');
+
+  function setDrawer(open) {
+    burger.classList.toggle('open', open);
+    drawer.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  burger.addEventListener('click', function() {
+    setDrawer(!drawer.classList.contains('open'));
+  });
+  overlay.addEventListener('click', function() { setDrawer(false); });
+  document.querySelectorAll('.dlink').forEach(function(l) {
+    l.addEventListener('click', function() { setDrawer(false); });
+  });
+
+  /* ── HERO SLIDER ── */
+  var sliderTrack = document.getElementById('heroSliderTrack');
+  var sliderDots = document.querySelectorAll('.hero-slider-dot');
+  var sliderPrev = document.getElementById('sliderPrev');
+  var sliderNext = document.getElementById('sliderNext');
+  var currentSlide = 0;
+  var totalSlides = 4;
+  var sliderTimer;
+
+  function updateSlider() {
+    sliderTrack.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+    sliderDots.forEach(function(dot, i) {
+      dot.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateSlider();
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateSlider();
+  }
+
+  function restartTimer() {
+    clearInterval(sliderTimer);
+    sliderTimer = setInterval(nextSlide, 4000);
+  }
+
+  sliderNext.addEventListener('click', function() {
+    nextSlide();
+    restartTimer();
+  });
+
+  sliderPrev.addEventListener('click', function() {
+    prevSlide();
+    restartTimer();
+  });
+
+  sliderDots.forEach(function(dot, i) {
+    dot.addEventListener('click', function() {
+      currentSlide = i;
+      updateSlider();
+      restartTimer();
+    });
+  });
+
+  restartTimer();
+
+  /* ── PRODUCT CARDS ── */
+  var products = [
+    {
+      id: 1,
+      name: 'Signature Smash Burger',
+      category: 'Burgers',
+      description: 'Double patty with special sauce & crispy bacon',
+      price: 850,
+      badge: 'Bestseller',
+      image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=600&q=95&fit=crop'
+    },
+    {
+      id: 2,
+      name: 'Classic Dairy Shake',
+      category: 'Shakes',
+      description: 'Signature blend with fresh milk, creamy & smooth',
+      price: 380,
+      badge: 'Fan Favourite',
+      image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&h=600&q=95&fit=crop'
+    },
+    {
+      id: 3,
+      name: 'Specialty Espresso',
+      category: 'Coffee',
+      description: 'Single origin brew, double shot, bold & pure',
+      price: 280,
+      badge: 'Premium',
+      image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=600&q=95&fit=crop'
+    },
+    {
+      id: 4,
+      name: 'BBQ Bacon Burger',
+      category: 'Burgers',
+      description: 'Beef patty with smoky BBQ, cheddar & onion rings',
+      price: 920,
+      badge: 'New',
+      image: 'https://images.unsplash.com/photo-1585238341710-4dd0e06a4c4b?w=600&h=600&q=95&fit=crop'
+    },
+    {
+      id: 5,
+      name: 'Strawberry Shake',
+      category: 'Shakes',
+      description: 'Fresh strawberries, vanilla, whole milk perfection',
+      price: 420,
+      badge: 'Popular',
+      image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=600&q=95&fit=crop'
+    },
+    {
+      id: 6,
+      name: 'Caramel Latte',
+      category: 'Coffee',
+      description: 'Espresso, steamed milk, house caramel drizzle',
+      price: 350,
+      badge: 'Signature',
+      image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&h=600&q=95&fit=crop'
+    },
+    {
+      id: 7,
+      name: 'Crispy Chicken Burger',
+      category: 'Burgers',
+      description: 'Fried chicken breast with slaw & sriracha mayo',
+      price: 750,
+      badge: 'Trending',
+      image: 'https://images.unsplash.com/photo-1562547256-ba5c76726633?w=600&h=600&q=95&fit=crop'
+    },
+    {
+      id: 8,
+      name: 'Oreo Shake',
+      category: 'Shakes',
+      description: 'Crushed Oreo with vanilla ice cream bliss',
+      price: 450,
+      badge: 'Sweet',
+      image: 'https://images.unsplash.com/photo-1637392335542-92ec1d8b167e?w=600&h=600&q=95&fit=crop'
+    }
+  ];
+
+  var productGrid = document.getElementById('productGrid');
+
+  function renderProducts() {
+    productGrid.innerHTML = '';
+    products.forEach(function(product, index) {
+      var card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-image">
+          <img src="${product.image}" alt="${product.name}" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async">
+          <div class="product-image-overlay"></div>
+          <div class="product-badge">${product.badge}</div>
+        </div>
+        <div class="product-content">
+          <div class="product-category">${product.category}</div>
+          <h3 class="product-name">${product.name}</h3>
+          <p class="product-desc">${product.description}</p>
+          <div class="product-footer">
+            <span class="product-price">Rs ${product.price}</span>
+            <button class="product-add-btn" onclick="addToCart(${product.id}, '${product.name}', ${product.price})">Add to Cart</button>
+          </div>
+        </div>
+      `;
+      productGrid.appendChild(card);
+    });
+  }
+
+  renderProducts();
+
+  /* ── MENU TABS ── */
+  document.querySelectorAll('.menu-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.menu-tab').forEach(function(t) { t.classList.remove('active'); });
+      document.querySelectorAll('.menu-panel').forEach(function(p) { p.classList.remove('active'); });
+      tab.classList.add('active');
+      var panel = document.getElementById('tab-' + tab.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  /* ── SCROLL REVEAL ── */
+  var reveals = document.querySelectorAll('.reveal');
+  var revealObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07 });
+  reveals.forEach(function(r) { revealObs.observe(r); });
+
+})();
+
+/* ── ADD TO CART ── */
+function addToCart(id, name, price) {
+  var btn = event.target;
+  var originalText = btn.textContent;
+  btn.textContent = '✓ Added to Cart';
+  btn.style.background = 'var(--gold-dim)';
+  btn.disabled = true;
+  setTimeout(function() {
+    btn.textContent = originalText;
+    btn.style.background = '';
+    btn.disabled = false;
+  }, 2000);
+  console.log('Added to cart:', { id, name, price });
+}
+
+/* ── RESERVATION ── */
+function handleReserve(btn) {
+  btn.textContent = '✓ Request Received — We\'ll Call to Confirm';
+  btn.style.background = 'var(--gold-dim)';
+  btn.style.color = 'var(--cream)';
+  btn.disabled = true;
+  setTimeout(function() {
+    btn.textContent = 'Confirm Reservation';
+    btn.style.background = '';
+    btn.style.color = '';
+    btn.disabled = false;
+  }, 4000);
+}
+</script>
+</body>
+</html>
